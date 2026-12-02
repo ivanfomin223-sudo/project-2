@@ -1,12 +1,8 @@
-// Позначаємо, що JavaScript працює (контент не ховається, якщо скрипт не підключився)
 document.documentElement.classList.add("js");
-
-// Запасний варіант: якщо анімація не спрацювала, показуємо все через 2 секунди
 setTimeout(() => {
   document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
 }, 2000);
 
-// Кожен блок працює окремо: помилка в одному не ламає інші
 function init(name, fn) {
   try {
     fn();
@@ -15,13 +11,11 @@ function init(name, fn) {
   }
 }
 
-// Рік у футері
 init("рік", () => {
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 });
 
-// Мобільне меню
 init("меню", () => {
   const burger = document.getElementById("burger");
   const nav = document.getElementById("nav");
@@ -42,7 +36,6 @@ init("меню", () => {
   );
 });
 
-// Поява елементів при скролі
 init("поява блоків", () => {
   const items = document.querySelectorAll(".reveal");
   if (!("IntersectionObserver" in window)) {
@@ -63,7 +56,6 @@ init("поява блоків", () => {
   items.forEach((el) => observer.observe(el));
 });
 
-// Клікабельний чекліст "План вступу"
 init("чекліст", () => {
   const checks = document.querySelectorAll(".check");
   if (!checks.length) return;
@@ -111,93 +103,21 @@ init("чекліст", () => {
   updateProgress();
 });
 
-// Вкладки з країнами
 init("країни", () => {
-  const countries = {
-    pl: {
-      name: "Польща",
-      price: "від 2 000 €/рік",
-      lang: "Польська / англійська",
-      deadline: "до 31 липня",
-      desc: "Польща — один із найдоступніших напрямків для українців: сильні університети, помірні ціни та близькість до дому. Диплом визнається в усьому Європейському Союзі.",
-      unis: ["Варшавський університет", "Ягеллонський університет (Краків)", "Політехніка Вроцлавська", "Університет ім. Адама Міцкевича (Познань)"],
-      reqs: ["Атестат із перекладом", "Сертифікат польської або англійської (рівень B2)", "Мотиваційний лист"],
-      pros: ["Невисока вартість життя", "Можна працювати під час навчання", "Багато програм англійською"],
-    },
-    de: {
-      name: "Німеччина",
-      price: "від 300 €/семестр",
-      lang: "Німецька / англійська",
-      deadline: "до 15 липня",
-      desc: "У Німеччині навчання в державних університетах майже безкоштовне, а технічні та інженерні програми вважаються одними з найкращих у світі.",
-      unis: ["Мюнхенський технічний університет", "Університет Гайдельберга", "Університет Гумбольдтів (Берлін)", "RWTH Аахен"],
-      reqs: ["Підтвердження права на вступ (інколи потрібен підготовчий курс)", "Сертифікат німецької (TestDaF / DSH) або англійської", "Мотиваційний лист і CV"],
-      pros: ["Мінімальна плата за навчання", "Сильні технічні програми", "Можливість залишитися для пошуку роботи після навчання"],
-    },
-    cz: {
-      name: "Чехія",
-      price: "від 0 € (чеською)",
-      lang: "Чеська / англійська",
-      deadline: "до 30 квітня",
-      desc: "Чехія — це серце Європи, затишні студентські міста та можливість навчатися безкоштовно, якщо вивчити чеську. Програми англійською зазвичай платні.",
-      unis: ["Карлів університет (Прага)", "Чеський технічний університет", "Університет Масарика (Брно)", "Технічний університет Брно"],
-      reqs: ["Атестат із нострифікацією", "Вступні іспити з профільних предметів", "Сертифікат чеської (для безкоштовного навчання)"],
-      pros: ["Безкоштовне навчання чеською", "Помірна вартість життя", "Зручне розташування в центрі Європи"],
-    },
-    uk: {
-      name: "Велика Британія",
-      price: "від 12 000 £/рік",
-      lang: "Англійська",
-      deadline: "до 31 січня",
-      desc: "Британські університети славляться престижними дипломами та високою якістю викладання. Бакалаврат триває 3 роки, тож навчання можна завершити швидше.",
-      unis: ["Оксфордський університет", "Кембриджський університет", "Імперський коледж Лондона", "University College London"],
-      reqs: ["Заявка через систему UCAS", "Сертифікат IELTS (зазвичай від 6.0 до 7.0)", "Персональна заява та рекомендації"],
-      pros: ["Міжнародно визнані дипломи", "Короткий бакалаврат (3 роки)", "Різні програми стипендій"],
-    },
-  };
-
-  const tabContent = document.getElementById("tabContent");
   const tabs = document.querySelectorAll(".tab");
-  if (!tabContent) return;
-
-  function listHtml(items) {
-    return "<ul>" + items.map((i) => `<li>${i}</li>`).join("") + "</ul>";
-  }
-
-  function showCountry(key) {
-    const c = countries[key];
-    if (!c) return;
-    tabContent.innerHTML = `
-      <h3>${c.name}</h3>
-      <p class="desc">${c.desc}</p>
-      <div class="info"><span>Вартість навчання</span><strong>${c.price}</strong></div>
-      <div class="info"><span>Мова навчання</span><strong>${c.lang}</strong></div>
-      <div class="info"><span>Подача документів</span><strong>${c.deadline}</strong></div>
-      <div class="cols">
-        <div><h4>Університети</h4>${listHtml(c.unis)}</div>
-        <div><h4>Що потрібно</h4>${listHtml(c.reqs)}</div>
-        <div><h4>Переваги</h4>${listHtml(c.pros)}</div>
-      </div>
-      <p class="disclaimer">* Дані орієнтовні. Актуальні умови та дедлайни уточнюйте на консультації.</p>
-    `;
-    // перезапуск анімації
-    tabContent.style.animation = "none";
-    tabContent.offsetHeight;
-    tabContent.style.animation = "";
-  }
+  const panels = document.querySelectorAll(".tab-panel");
+  if (!tabs.length || !panels.length) return;
 
   tabs.forEach((tab) =>
     tab.addEventListener("click", () => {
-      tabs.forEach((t) => t.classList.remove("active"));
-      tab.classList.add("active");
-      showCountry(tab.dataset.country);
+      tabs.forEach((t) => t.classList.toggle("active", t === tab));
+      panels.forEach((panel) =>
+        panel.classList.toggle("active", panel.dataset.panel === tab.dataset.country)
+      );
     })
   );
-
-  showCountry("pl");
 });
 
-// Модальне вікно запису на консультацію + форма
 init("вікно запису", () => {
   const modal = document.getElementById("modal");
   const form = document.getElementById("form");
@@ -266,7 +186,6 @@ init("вікно запису", () => {
 
     if (!valid) return;
 
-    // Тут можна відправити дані на сервер (fetch). Поки що — лише повідомлення.
     if (success) success.hidden = false;
     form.reset();
     setTimeout(() => {
